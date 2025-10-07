@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Event & Resource Tracker Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center space-x-3">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h1 class="text-4xl font-bold">Global Event & Resource Tracker</h1>
+            </div>
+            <p class="text-center mt-2 text-purple-100">AI-Powered Multi-Tool Travel Intelligence Agent</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Info Banner -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 rounded-r-lg">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-blue-700">
+                        <strong>Multi-Tool Agent:</strong> This agent uses 4 tools - Google Search (Real), Weather API (Simulated), Currency Exchange (Simulated), and Local Context API (Simulated) to provide comprehensive travel intelligence.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Form -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-8 card-shadow">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+                Event & Travel Details
+            </h2>
+            
+            <form id="trackerForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Event Name -->
+                    <div class="col-span-1 md:col-span-2">
+                        <label for="eventName" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Event Name <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="eventName" 
+                            required
+                            placeholder="e.g., Web Summit 2025, Coachella Festival"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition duration-200"
+                        >
+                    </div>
+
+                    <!-- Location -->
+                    <div class="col-span-1 md:col-span-2">
+                        <label for="location" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Location (City, Country) <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="location" 
+                            required
+                            placeholder="e.g., Lisbon, Portugal"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition duration-200"
+                        >
+                    </div>
+
+                    <!-- Budget Currency -->
+                    <div>
+                        <label for="budgetCurrency" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Budget Currency <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="budgetCurrency" 
+                            required
+                            placeholder="e.g., USD"
+                            maxlength="3"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition duration-200 uppercase"
+                        >
+                    </div>
+
+                    <!-- Target Currency -->
+                    <div>
+                        <label for="targetCurrency" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Target Currency <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="targetCurrency" 
+                            required
+                            placeholder="e.g., EUR"
+                            maxlength="3"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition duration-200 uppercase"
+                        >
+                    </div>
+
+                    <!-- API Key -->
+                    <div class="col-span-1 md:col-span-2">
+                        <label for="apiKey" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Gemini API Key <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="password" 
+                            id="apiKey" 
+                            required
+                            placeholder="Enter your Gemini API key"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition duration-200"
+                        >
+                        <p class="mt-1 text-xs text-gray-500">
+                            Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank" class="text-purple-600 hover:underline">Google AI Studio</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="w-full gradient-bg text-white font-semibold py-4 px-6 rounded-lg hover:opacity-90 transition duration-200 flex items-center justify-center space-x-2 shadow-lg"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <span>Generate Travel Intelligence Report</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="hidden bg-white rounded-xl shadow-lg p-12 text-center card-shadow">
+            <div class="spinner mx-auto"></div>
+            <p class="mt-4 text-gray-600 font-medium">Analyzing event data across multiple sources...</p>
+            <p class="mt-2 text-sm text-gray-500">Consulting 4 specialized tools for comprehensive insights</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="hidden bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg card-shadow">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <svg class="h-6 w-6 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-red-800 font-semibold">Error</h3>
+                    <p id="errorText" class="text-red-700 mt-1"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden fade-in">
+            <!-- Report Title -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6 card-shadow">
+                <h2 id="reportTitle" class="text-3xl font-bold text-gray-800 text-center"></h2>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Event Summary Card -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-100 rounded-lg p-3">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 ml-3">Event Summary</h3>
+                        <span class="ml-auto bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Google Search</span>
+                    </div>
+                    <div id="eventSummary" class="text-gray-700 leading-relaxed whitespace-pre-line"></div>
+                </div>
+
+                <!-- Weather Forecast Card -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 rounded-lg p-3">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 ml-3">Weather Forecast</h3>
+                        <span class="ml-auto bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Weather API</span>
+                    </div>
+                    <div id="weatherForecast" class="text-gray-700 leading-relaxed whitespace-pre-line"></div>
+                </div>
+
+                <!-- Financial Context Card -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-shadow lg:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-100 rounded-lg p-3">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 ml-3">Financial & Local Context</h3>
+                        <span class="ml-auto bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded mr-2">Currency API</span>
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded">Local Context API</span>
+                    </div>
+                    <div id="financialContext" class="text-gray-700 leading-relaxed whitespace-pre-line"></div>
+                </div>
+            </div>
+
+            <!-- Citations Card -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-shadow">
+                <div class="flex items-center mb-4">
+                    <div class="bg-indigo-100 rounded-lg p-3">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 ml-3">Sources & Citations</h3>
+                </div>
+                <div id="citations" class="space-y-3"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">Powered by Gemini 2.5 Flash with Google Search Grounding</p>
+            <p class="text-xs text-gray-400 mt-1">Multi-Tool AI Agent • Event Intelligence • Travel Planning</p>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById('trackerForm');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const resultsSection = document.getElementById('resultsSection');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Make currency inputs uppercase
+        document.getElementById('budgetCurrency').addEventListener('input', (e) => {
+            e.target.value = e.target.value.toUpperCase();
+        });
+        document.getElementById('targetCurrency').addEventListener('input', (e) => {
+            e.target.value = e.target.value.toUpperCase();
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const eventName = document.getElementById('eventName').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const budgetCurrency = document.getElementById('budgetCurrency').value.trim().toUpperCase();
+            const targetCurrency = document.getElementById('targetCurrency').value.trim().toUpperCase();
+            const apiKey = document.getElementById('apiKey').value.trim();
+
+            // Validation
+            if (!eventName || !location || !budgetCurrency || !targetCurrency || !apiKey) {
+                showError('Please fill in all required fields.');
+                return;
+            }
+
+            if (budgetCurrency.length !== 3 || targetCurrency.length !== 3) {
+                showError('Currency codes must be exactly 3 letters (e.g., USD, EUR, GBP).');
+                return;
+            }
+
+            // Hide previous results and errors
+            hideAll();
+            loadingSpinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            try {
+                const report = await generateReport(eventName, location, budgetCurrency, targetCurrency, apiKey);
+                displayResults(report);
+            } catch (error) {
+                console.error('Error:', error);
+                showError(error.message || 'An unexpected error occurred. Please try again.');
+            } finally {
+                loadingSpinner.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        });
+
+        async function generateReport(eventName, location, budgetCurrency, targetCurrency, apiKey) {
+            const prompt = `You are a multi-tool AI travel intelligence agent. Analyze the following event and provide a comprehensive travel report by simulating the use of 4 specialized tools:
+
+EVENT DETAILS:
+- Event: ${eventName}
+- Location: ${location}
+- Budget Currency: ${budgetCurrency}
+- Target Currency: ${targetCurrency}
+
+TOOLS TO USE:
+1. **Google Search Tool (REAL)**: Search for current, real-time information about "${eventName}" including dates, venue, schedule, tickets, and key details.
+2. **Weather API (SIMULATED)**: Provide realistic weather forecast for ${location} during the event period.
+3. **Currency Exchange API (SIMULATED)**: Provide current exchange rate from ${budgetCurrency} to ${targetCurrency} with realistic values.
+4. **Local Context API (SIMULATED)**: Provide local customs, tipping culture, travel requirements, safety tips for ${location}.
+
+CRITICAL: You must return ONLY a valid JSON object with this exact structure:
+{
+  "reportTitle": "Travel Intelligence Report: [Event Name] in [Location]",
+  "eventSummary": "Detailed paragraph about the event from Google Search including dates, venue, what to expect, tickets, schedule. Be specific with real information.",
+  "weatherForecast": "Realistic weather forecast for the location during the event dates. Include temperature ranges, conditions, and packing suggestions.",
+  "financialContext": "Exchange rate information (${budgetCurrency} to ${targetCurrency}), budget estimates for accommodation/food/transport, local tipping customs, payment methods accepted, and any travel requirements or safety notes for ${location}."
+}
+
+IMPORTANT: 
+- Use Google Search to get REAL, CURRENT information about the event
+- Make weather, currency, and local context realistic and helpful
+- Each field should be 3-5 sentences with practical, actionable information
+- Return ONLY the JSON object, no additional text`;
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${apiKey}`;
+
+            const requestBody = {
+                contents: [{
+                    parts: [{
+                        text: prompt
+                    }]
+                }],
+                tools: [{
+                    googleSearch: {}
+                }],
+                generationConfig: {
+                    temperature: 0.7,
+                    topK: 40,
+                    topP: 0.95,
+                    maxOutputTokens: 2048,
+                }
+            };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(requestBody)
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error?.message || `API Error: ${response.status} ${response.statusText}`);
+            }
+
+            const data = await response.json();
+            
+            if (!data.candidates || data.candidates.length === 0) {
+                throw new Error('No response generated from the API.');
+            }
+
+            const candidate = data.candidates[0];
+            
+            // Extract text content
+            let textContent = '';
+            if (candidate.content && candidate.content.parts) {
+                textContent = candidate.content.parts
+                    .filter(part => part.text)
+                    .map(part => part.text)
+                    .join('\n');
+            }
+
+            if (!textContent) {
+                throw new Error('No text content in API response.');
+            }
+
+            // Parse JSON from response
+            let reportData;
+            try {
+                // Try to extract JSON from markdown code blocks or plain text
+                const jsonMatch = textContent.match(/```json\s*([\s\S]*?)\s*```/) || 
+                                 textContent.match(/```\s*([\s\S]*?)\s*```/) ||
+                                 [null, textContent];
+                
+                const jsonText = jsonMatch[1] || textContent;
+                reportData = JSON.parse(jsonText.trim());
+            } catch (parseError) {
+                console.error('JSON Parse Error:', parseError);
+                console.error('Raw response:', textContent);
+                throw new Error('Failed to parse API response as JSON. The model may not have returned structured data.');
+            }
+
+            // Validate required fields
+            const requiredFields = ['reportTitle', 'eventSummary', 'weatherForecast', 'financialContext'];
+            for (const field of requiredFields) {
+                if (!reportData[field]) {
+                    throw new Error(`Missing required field in response: ${field}`);
+                }
+            }
+
+            // Extract citations from grounding metadata
+            let citations = [];
+            if (candidate.groundingMetadata && candidate.groundingMetadata.groundingChunks) {
+                citations = candidate.groundingMetadata.groundingChunks
+                    .filter(chunk => chunk.web)
+                    .map(chunk => ({
+                        title: chunk.web.title || 'Untitled',
+                        uri: chunk.web.uri
+                    }));
+            }
+
+            // Also check for search entry points
+            if (candidate.groundingMetadata && candidate.groundingMetadata.searchEntryPoint) {
+                const searchEntry = candidate.groundingMetadata.searchEntryPoint;
+                if (searchEntry.renderedContent) {
+                    citations.unshift({
+                        title: 'Google Search Results',
+                        uri: searchEntry.renderedContent
+                    });
+                }
+            }
+
+            return {
+                ...reportData,
+                citations
+            };
+        }
+
+        function displayResults(report) {
+            // Set report title
+            document.getElementById('reportTitle').textContent = report.reportTitle;
+
+            // Set card contents
+            document.getElementById('eventSummary').textContent = report.eventSummary;
+            document.getElementById('weatherForecast').textContent = report.weatherForecast;
+            document.getElementById('financialContext').textContent = report.financialContext;
+
+            // Display citations
+            const citationsContainer = document.getElementById('citations');
+            citationsContainer.innerHTML = '';
+            
+            if (report.citations && report.citations.length > 0) {
+                report.citations.forEach((citation, index) => {
+                    const citationElement = document.createElement('div');
+                    citationElement.className = 'flex items-start p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition';
+                    citationElement.innerHTML = `
+                        <span class="flex-shrink-0 bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded mr-3">${index + 1}</span>
+                        <div class="flex-1">
+                            <a href="${citation.uri}" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline font-medium">
+                                ${citation.title}
+                            </a>
+                            <p class="text-xs text-gray-500 mt-1 break-all">${citation.uri}</p>
+                        </div>
+                        <svg class="w-4 h-4 text-gray-400 ml-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    `;
+                    citationsContainer.appendChild(citationElement);
+                });
+            } else {
+                citationsContainer.innerHTML = '<p class="text-gray-500 text-sm italic">No citations available for this report.</p>';
+            }
+
+            // Show results
+            resultsSection.classList.remove('hidden');
+            
+            // Smooth scroll to results
+            setTimeout(() => {
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+            setTimeout(() => {
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function hideAll() {
+            loadingSpinner.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+            resultsSection.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
+
